@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise for Rimi 💗</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:linear-gradient(135deg,#ffe1ed,#fff3f8);color:#66364b;text-align:center;min-height:100vh}
+main{max-width:720px;margin:auto;padding:22px 15px 50px}.card{background:#ffffffdf;border:1px solid #ffd0e1;border-radius:24px;padding:25px 18px;margin:18px auto;box-shadow:0 10px 30px #d86a9320}
+h1{color:#d9437a;font-size:clamp(27px,7vw,40px)}h2{color:#d9437a}p{line-height:1.8}.muted{color:#9c6d80;font-size:14px}
+button,.filelabel{border:0;border-radius:999px;padding:13px 22px;background:#e84f89;color:white;font-size:16px;font-weight:700;cursor:pointer;margin:8px;box-shadow:0 5px 14px #e84f8940}
+button.secondary{background:#b86b91}.step{display:none}.step.active{display:block;animation:appear .45s ease}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#touchPad{width:190px;height:190px;border-radius:50%;margin:22px auto;background:radial-gradient(circle,#fff 15%,#ffb9d2 65%,#f47da9);display:grid;place-items:center;font-size:68px;border:5px solid white;box-shadow:0 0 0 8px #ffd7e5;touch-action:manipulation;user-select:none}
+#touchPad.done{background:radial-gradient(circle,#fff,#ffc2d9);transform:scale(1.04)}
+.heart{font-size:34px;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.progress{height:8px;background:#f8d5e2;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:#e84f89;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}.grid img{width:100%;height:180px;object-fit:cover;border-radius:15px;background:#ffe5ee}
+textarea{width:100%;min-height:85px;border:1px solid #f1b6cc;border-radius:14px;padding:12px;font:inherit}
+.lovebox{max-height:280px;overflow:auto;background:#fff5f9;border-radius:16px;padding:12px;text-align:left;line-height:1.9}
+.poem{white-space:pre-line;font-size:18px;line-height:2}
+footer{font-size:13px;color:#a8798d;margin-top:25px}
+</style>
+</head>
+<body>
+<main>
+<header class="card">
+<div class="heart">💗</div>
+<h1>একটা ছোট্ট সারপ্রাইজ, Rimi! 🌷</h1>
+<p>তোমার জন্য ভালোবাসা আর মিষ্টি কিছু মুহূর্ত দিয়ে সাজানো এই ছোট্ট আয়োজন।</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<p class="muted" id="counter">ধাপ ১ / ৭</p>
+</header>
+
+<section class="card step active" id="s1">
+<h2>১. শুরু হোক আঙুলের ছোঁয়ায় ☝️</h2>
+<p>স্ক্রিনের মাঝখানের গোলাপি জায়গাটায় তোমার যেকোনো একটি আঙুল দিয়ে আলতো করে ছোঁও।</p>
+<div id="touchPad" role="button" aria-label="Touch here">☝️</div>
+<p id="touchMsg" class="muted">এখানে একবার টাচ করো 💞</p>
+<button id="touchNext" disabled onclick="go(2)">পরের ধাপে যাও 💗</button>
+</section>
+
+<section class="card step" id="s2">
+<h2>২. তোমার জন্য ছোট্ট একটা প্রশ্ন 🌸</h2>
+<p>আজকের এই সারপ্রাইজটা কার জন্য?</p>
+<button onclick="answer('অবশ্যই Rimi! 💖')">আমার জন্য? 🥰</button>
+<button class="secondary" onclick="answer('একদম ঠিক! তুমি-ই তো এই সারপ্রাইজের তারকা ✨')">Rimi-র জন্য! 🌷</button>
+<p id="answerMsg"></p>
+<button onclick="go(3)">এবার সামনে চলো ➜</button>
+</section>
+
+<section class="card step" id="s3">
+<h2>৩. কিছু মিষ্টি কথা 💌</h2>
+<p>তোমার হাসি, তোমার কথা আর তোমার ছোট ছোট অভ্যাস—সবকিছুই আমার কাছে খুব স্পেশাল।</p>
+<p>তুমি যেমন, ঠিক তেমনভাবেই সুন্দর একজন মানুষ। নিজের মতো থেকো, সবসময় হাসিখুশি থেকো। 🌼</p>
+<button onclick="go(4)">আরও একটা সারপ্রাইজ ➜</button>
+</section>
+
+<section class="card step" id="s4">
+<h2>৪. ১০০০ বার Love You! 💕</h2>
+<p>নিচের বোতাম চাপলে তোমার জন্য ১০০০টি মিষ্টি “Love You” তৈরি হবে।</p>
+<button onclick="makeLove()">১০০০টা Love You দেখাও 💗</button>
+<div class="lovebox" id="loveList">এখানে তোমার জন্য ১০০০টি ভালোবাসার কথা আসবে…</div>
+<button onclick="go(5)">আমাদের ছবির ধাপে যাও 📸</button>
+</section>
+
+<section class="card step" id="s5">
+<h2>৫. আমাদের সুন্দর মুহূর্তগুলো 📷</h2>
+<p>এখানে তোমাদের ছবি যোগ করো। ছবি এই ব্রাউজারেই দেখা যাবে; ওয়েবসাইটে স্থায়ীভাবে আপলোড হবে না। GitHub-এ শেয়ার করতে চাইলে ছবিগুলো আলাদাভাবে যোগ করতে হবে।</p>
+<input type="file" id="photos" accept="image/*" multiple>
+<div class="grid" id="gallery"></div>
+<button onclick="go(6)">শেষের কবিতায় যাই 🌹</button>
+</section>
+
+<section class="card step" id="s6">
+<h2>৬. তোমার জন্য ছোট্ট ছড়া 🌙</h2>
+<div class="poem">রিমি, তোমার হাসি যেন ভোরের নরম আলো,
+তোমার কথায় মনটা আমার হয়ে ওঠে ভালো।
+ফুলের মতো ফুটে থেকো, স্বপ্ন ছুঁও প্রতিদিন,
+সুখে ভরে উঠুক তোমার জীবনের প্রতিটি দিন।
+
+আকাশজুড়ে তারা যেমন জ্বলে রাতের শেষে,
+তেমনি থেকো উজ্জ্বল তুমি আপন আলোয় হেসে।
+তোমার পথের প্রতিটি ক্ষণ হোক রঙিন আর মধুর,
+এই শুভকামনা রইল তোমার জন্য বহুদূর। 💗</div>
+<button onclick="go(7)">শেষ সারপ্রাইজটা দেখো 🎁</button>
+</section>
+
+<section class="card step" id="s7">
+<h2>৭. শেষ কথা, শুধু তোমার জন্য 💝</h2>
+<p class="poem">প্রিয় Rimi,
+তোমার দিনগুলো আনন্দে ভরে উঠুক।
+তোমার সব সুন্দর স্বপ্ন একে একে পূরণ হোক।
+নিজের যত্ন নিও, নিজের হাসিটা ধরে রেখো।
+অনেক অনেক ভালোবাসা ও শুভকামনা! 💗</p>
+<div class="heart">🌷💖🌷</div>
+<p><b>ইতি, Shuvo Islam</b></p>
+<p class="muted">এই ছোট্ট সারপ্রাইজটা তোমার জন্য।</p>
+<button onclick="go(1)" class="secondary">আবার শুরু থেকে দেখো ↻</button>
+</section>
+<footer>Made with care 💗</footer>
+</main>
+<script>
+let current=1;const total=7;
+function go(n){current=n;document.querySelectorAll('.step').forEach(x=>x.classList.remove('active'));document.getElementById('s'+n).classList.add('active');document.getElementById('bar').style.width=(n/total*100)+'%';document.getElementById('counter').textContent='ধাপ '+n+' / '+total;window.scrollTo({top:0,behavior:'smooth'});}
+const pad=document.getElementById('touchPad');
+function touched(){pad.classList.add('done');pad.textContent='💗';document.getElementById('touchMsg').textContent='ইয়েই! তোমার ছোঁয়ায় সারপ্রাইজ শুরু হলো! ✨';document.getElementById('touchNext').disabled=false;}
+pad.addEventListener('pointerdown',touched);
+function answer(t){document.getElementById('answerMsg').textContent=t;}
+function makeLove(){let names=['Rimi','মিষ্টি মানুষ','প্রিয়','সুইটহার্ট','হাসির রানী'];let emojis=['💗','🥰','🌸','😘','✨'];let out='';for(let i=1;i<=1000;i++){out+=i+'. Love You, '+names[(i-1)%names.length]+' '+emojis[(i-1)%emojis.length]+'<br>';}document.getElementById('loveList').innerHTML=out;}
+document.getElementById('photos').addEventListener('change',e=>{const g=document.getElementById('gallery');g.innerHTML='';[...e.target.files].forEach(f=>{if(!f.type.startsWith('image/'))return;const img=document.createElement('img');img.alt='আমাদের ছবি';img.src=URL.createObjectURL(f);g.appendChild(img);});});
+</script>
+</body></html>
